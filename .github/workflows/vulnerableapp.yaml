@@ -85,3 +85,14 @@ jobs:
           repo_name: ${{ github.repository }}
           upwind_client_id: ${{ secrets.UPWIND_CLIENT_ID }}
           upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}
+
+      - name: Upwind image publish
+        if: github.event_name != 'pull_request'
+        uses: upwindsecurity/shiftleft-create-image-publish-event-action@main
+        with:
+          docker_image: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:latest
+          pull_image: true
+          docker_user: ${{ github.actor }}
+          docker_password: ${{ secrets.GITHUB_TOKEN }}
+          upwind_client_id: ${{ secrets.UPWIND_CLIENT_ID }}
+          upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}      
