@@ -78,8 +78,8 @@ jobs:
         with:
           image: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           image_sha: ${{ steps.build.outputs.digest }}
-          upwind_client_id: ${{ secrets.UPWIND_CI_CLIENT_ID }}
-          upwind_client_secret: ${{ secrets.UPWIND_CI_CLIENT_SECRET }}
+          upwind_client_id: ${{ secrets.UPWIND_CLIENT_ID }}
+          upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}
           upwind_organization_id: ${{ secrets.UPWIND_ORGANIZATION_ID }}
       - name: Upwind image scan
         uses: upwindsecurity/shiftleft-create-image-scan-event-action@main
