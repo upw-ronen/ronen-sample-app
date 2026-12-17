@@ -77,15 +77,11 @@ jobs:
         with:
           docker_image: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           pull_image: true
-          main_branch: ${{ github.base_ref }}
-          pr_id: ${{ github.event.number }}
-          add_comment: false
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          pr_number: ${{ github.event.number }}
-          repo_name: ${{ github.repository }}
+          docker_user: ${{ github.actor }}
+          docker_password: ${{ secrets.GITHUB_TOKEN }}
           upwind_client_id: ${{ secrets.UPWIND_CLIENT_ID }}
           upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}
-
+          
       - name: Upwind image publish
         if: github.event_name != 'pull_request'
         uses: upwindsecurity/shiftleft-create-image-publish-event-action@main
