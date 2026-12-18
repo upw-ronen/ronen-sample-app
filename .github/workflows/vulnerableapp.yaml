@@ -60,6 +60,7 @@ jobs:
             org.opencontainers.image.title=${{ env.IMAGE_NAME }}
 
       - name: Build and push
+        if: github.event_name != 'pull_request'
         id: build
         uses: docker/build-push-action@v6
         with:
@@ -79,6 +80,7 @@ jobs:
           upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}
           upwind_organization_id: ${{ secrets.UPWIND_ORGANIZATION_ID }}
       - name: Upwind image scan
+        if: github.event_name != 'pull_request'
         uses: upwindsecurity/shiftleft-create-image-scan-event-action@main
         with:
           docker_image: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
