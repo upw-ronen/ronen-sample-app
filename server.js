@@ -1,6 +1,7 @@
 // Intentionally vulnerable demo app for SCA / container scanning labs.
 // The vulnerabilities live in the pinned dependency versions (see package.json).
-// DO NOT deploy to production or expose to the internet.
+// DO NOT deploy to production or expose to the internet. 
+//test 
 
 const express = require('express');
 const _ = require('lodash');

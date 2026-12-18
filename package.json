@@ -17,6 +17,8 @@
     "marked": "0.3.6",
     "minimist": "1.2.5",
     "moment": "2.29.1",
-    "node-fetch": "2.6.0"
+    "node-fetch": "2.6.0",
+    "minimist": "1.2.5",
+    "json-schema": "0.2.3"
   }
 }
