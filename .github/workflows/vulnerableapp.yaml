@@ -2,12 +2,9 @@ name: Build and push sample-app
 
 on:
   push:
-    branches: [main]
-  pull_request:
     branches: [main1]
-    paths:
-      - "vulnerable/**"
-      - ".github/workflows/vulnerableapp.yml"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
