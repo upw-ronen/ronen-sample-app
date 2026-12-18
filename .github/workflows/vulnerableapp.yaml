@@ -2,12 +2,9 @@ name: Build and push sample-app
 
 on:
   push:
-    branches: [main]
-  pull_request:
     branches: [main1]
-    paths:
-      - "vulnerable/**"
-      - ".github/workflows/vulnerableapp.yml"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -63,6 +60,7 @@ jobs:
             org.opencontainers.image.title=${{ env.IMAGE_NAME }}
 
       - name: Build and push
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: ${{ env.BUILD_DIR }}
@@ -71,21 +69,24 @@ jobs:
           push: ${{ steps.push.outputs.enabled == 'true' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-
+      - name: Upwind image build event
+        if: github.event_name != 'pull_request'
+        uses: upwindsecurity/create-image-build-event-action@v2
+        with:
+          image: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          image_sha: ${{ steps.build.outputs.digest }}
+          upwind_client_id: ${{ secrets.UPWIND_CLIENT_ID }}
+          upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}
+          upwind_organization_id: ${{ secrets.UPWIND_ORGANIZATION_ID }}
       - name: Upwind image scan
         uses: upwindsecurity/shiftleft-create-image-scan-event-action@main
         with:
           docker_image: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           pull_image: true
-          main_branch: ${{ github.base_ref }}
-          pr_id: ${{ github.event.number }}
-          add_comment: false
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          pr_number: ${{ github.event.number }}
-          repo_name: ${{ github.repository }}
+          docker_user: ${{ github.actor }}
+          docker_password: ${{ secrets.GITHUB_TOKEN }}
           upwind_client_id: ${{ secrets.UPWIND_CLIENT_ID }}
           upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}
-
       - name: Upwind image publish
         if: github.event_name != 'pull_request'
         uses: upwindsecurity/shiftleft-create-image-publish-event-action@main
@@ -95,4 +96,5 @@ jobs:
           docker_user: ${{ github.actor }}
           docker_password: ${{ secrets.GITHUB_TOKEN }}
           upwind_client_id: ${{ secrets.UPWIND_CLIENT_ID }}
-          upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}      
+          upwind_client_secret: ${{ secrets.UPWIND_CLIENT_SECRET }}  
+
